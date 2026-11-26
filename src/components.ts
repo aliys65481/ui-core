@@ -1,5 +1,3 @@
-// Direct aliases preserve generics, refs, compound components, and static hooks.
-// Keep shared behavior and design decisions in YSProvider.
 export {
   Alert as YSAlert,
   AutoComplete as YSAutoComplete,

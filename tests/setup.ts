@@ -13,7 +13,6 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
-// jsdom cannot measure pseudo-element scrollbars; use its element styles.
 const getComputedStyle = window.getComputedStyle.bind(window);
 window.getComputedStyle = (element) => getComputedStyle(element);
 

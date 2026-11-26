@@ -2,7 +2,6 @@ const path = require('node:path');
 const webpack = require('webpack');
 const { peerDependencies } = require('./package.json');
 
-// Share React and Ant Design with the host app, including subpath imports.
 const isPeer = (request) => Object.keys(peerDependencies).some(
   (name) => request === name || request.startsWith(`${name}/`),
 );
@@ -33,7 +32,6 @@ module.exports = ['esm', 'cjs'].map((format) => ({
       options: { transpileOnly: true, compilerOptions: { noEmit: false, declaration: false, declarationMap: false } },
     } }],
   },
-  // Leave readable ES exports for downstream tree shaking.
   optimization: { minimize: false },
   plugins: [new webpack.BannerPlugin({ banner: "'use client';", raw: true })],
 }));
